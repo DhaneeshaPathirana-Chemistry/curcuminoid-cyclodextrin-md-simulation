@@ -30,15 +30,15 @@ This folder is part of `results/md_simulations_100ns/`
 
 ## 📂 Files in this folder
 
-| File | Size | Description |
-|------|------|-------------|
-| `step5_production.xtc` | ~13–15 MB | Raw production trajectory (100 ns, 1000 frames) |
-| `step5_production_fixed.xtc` | ~13–15 MB | **PBC-corrected trajectory** — used for all analysis |
-| `step5_production.gro` | < 1 MB | Final-frame coordinates |
-| `step5_production.edr` | 1–5 MB | Energy time series (potential, kinetic, temperature, pressure) |
-| `step5_production.tpr` | 1–5 MB | Compiled run input (topology + parameters) |
-| `step5_production.log` | < 1 MB | GROMACS run log |
-| `index.ndx` | < 100 KB | Index groups (from Stage 1) |
+| File | Description |
+|------|-------------|
+| `step5_production.xtc` | Raw production trajectory (100 ns, 1000 frames) |
+| `step5_production_fixed.xtc` | **PBC-corrected trajectory** — used for all analysis |
+| `step5_production.gro` | Final-frame coordinates |
+| `step5_production.edr` | Energy time series (potential, kinetic, temperature, pressure) |
+| `step5_production.tpr` | Compiled run input (topology + parameters) |
+| `step5_production.log` | GROMACS run log |
+| `index.ndx` | Index groups (from Stage 1) |
 
 > **Note:** Both `step5_production.xtc` (raw) and `step5_production_fixed.xtc`
 > (PBC-corrected) are kept for provenance. All analysis uses the `_fixed`
