@@ -16,4 +16,4 @@ production MD ran cleanly at ~1333 ns/day on Colab A100.
 
 **Working notebook:** `notebooks/MD_simulations_100ns/bcd_cur/bcd_only_MD_100ns.ipynb`
 
-**Failed draft (not uploaded):** combined notebook, `AGLC` residue mismatch.
+**Failed draft (not uploaded):** combined notebook, `AGLC` residue mismatch
