@@ -110,18 +110,18 @@ The production logs confirm one thread-MPI rank, two OpenMP threads, and both PP
 
 The following values are transcribed from saved notebook outputs and original production logs, rather than estimated from hardware specifications.
 
-| Execution configuration | Recorded duration | Throughput (ns/day) | Source |
-| --- | ---: | ---: | --- |
-| Early CPU-only run | 1 ns | 10.233 | N1 |
-| Early CPU-only run | 1 ns | 11.701 | N2 |
-| CPU-only execution on A100 runtime | 5 ns requested | 32.121 | N3 |
-| CPU-only execution on A100 runtime | 5 ns | 32.129 | N3 |
-| CUDA, four OpenMP threads | 5 ns | 1,078.723 | N4 |
-| CUDA, two OpenMP threads, explicit offloading | 5 ns | 1,143.283 | N4 |
-| CUDA, short test with 4 fs timestep | 1 ns | 1,796.305 | N4 |
-| CUDA, production notebook | 100 ns | 1,138.379 | N4 |
-| CUDA, production log, 31 August 2026 | 100 ns | 1,283.527 | L1 |
-| CUDA, production log, 1 September 2026 | 100 ns | 1,261.340 | L2 |
+| Execution configuration | Recorded duration | Throughput (ns/day) |
+| --- | ---: | ---: |
+| Early CPU-only run | 1 ns | 10.233 |
+| Early CPU-only run | 1 ns | 11.701 |
+| CPU-only execution on A100 runtime | 5 ns requested | 32.121 |
+| CPU-only execution on A100 runtime | 5 ns | 32.129 |
+| CUDA, four OpenMP threads | 5 ns | 1,078.723 |
+| CUDA, two OpenMP threads, explicit offloading | 5 ns | 1,143.283 |
+| CUDA, short test with 4 fs timestep | 1 ns | 1,796.305 |
+| CUDA, production notebook | 100 ns | 1,138.379 |
+| CUDA, production log, 31 August 2026 | 100 ns | 1,283.527 |
+| CUDA, production log, 1 September 2026 | 100 ns | 1,261.340 |
 
 The 32.121 ns/day output has a reported wall time inconsistent with a complete 5 ns run at that throughput; it is retained as a recorded output, not used as a completed-run timing benchmark. The 32.129 ns/day run is the more useful CPU reference.
 
@@ -189,14 +189,14 @@ Computational completion does not establish physical equilibration or trajectory
 
 Source identifiers refer to original saved files used to reconstruct the workflow. Notebook cell indices below are zero-based. Files are listed for traceability; this document does not assume that they have already been uploaded to the repository.
 
-| ID | Original file | Relevant evidence |
-| --- | --- | --- |
-| N1 | `bCD_Curcumin_Colab.ipynb` | Cell 9: CPU performance |
-| N2 | `bCD_cur_MD_30ns.ipynb` | Cell 5: actual 1 ns output despite filename |
-| N3 | `bCD_curcumin_MD_5ns_A100.ipynb` | Cells 7–10, 12: GPU error, CPU outputs and failed builds |
-| N4 | `bCD_Cur_MD_5ns_A100_GPU.ipynb` | Cells 15, 22–23, 34–35, 39, 43: build, execution and performance |
-| L1 | `step5_production(1).log` | 31 August production hardware, parameters and timing |
-| L2 | `step5_production.log` | 1 September production hardware, parameters and timing |
+| Original file | Relevant evidence |
+| --- | --- |
+| `bCD_Curcumin_Colab.ipynb` | Cell 9: CPU performance |
+| `bCD_cur_MD_30ns.ipynb` | Cell 5: actual 1 ns output despite filename |
+| `bCD_curcumin_MD_5ns_A100.ipynb` | Cells 7–10, 12: GPU error, CPU outputs and failed builds |
+| `bCD_Cur_MD_5ns_A100_GPU.ipynb` | Cells 15, 22–23, 34–35, 39, 43: build, execution and performance |
+| `step5_production(1).log` | 31 August production hardware, parameters and timing |
+| `step5_production.log` | 1 September production hardware, parameters and timing |
 
 ## References
 
