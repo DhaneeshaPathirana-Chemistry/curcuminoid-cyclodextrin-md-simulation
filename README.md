@@ -1,378 +1,326 @@
 # Comparative Inclusion Complexation of Curcumin and Bisdemethoxycurcumin with β-Cyclodextrin and Sulfobutyl Ether β-Cyclodextrin
 
+**Molecular Docking | Molecular Dynamics | Multiple-Trajectory MM-PBSA**
+
+![Status](https://img.shields.io/badge/Research-Ongoing-blue)
+![GROMACS](https://img.shields.io/badge/GROMACS-2023.3-blue)
+![MD](https://img.shields.io/badge/Revised_MD-300_ns-success)
+![MM-PBSA](https://img.shields.io/badge/MM--PBSA-Completed-success)
+
 ## Project Overview
 
-This computational chemistry project investigates the inclusion complexation of
-two naturally occurring **curcuminoids** with two cyclodextrin-based host
-molecules:
+This independent computational chemistry project investigates the inclusion complexation of two naturally occurring curcuminoids with native and chemically modified cyclodextrins.
 
-**Guests**
-- **Curcumin (CUR)**
-- **Bisdemethoxycurcumin (BDMC)**
+**Guests:** Curcumin (CUR) and Bisdemethoxycurcumin (BDMC)  
+**Hosts:** β-Cyclodextrin (β-CD) and Sulfobutyl ether β-cyclodextrin (SBE-β-CD)
 
-**Hosts**
-- **β-cyclodextrin (β-CD)**
-- **Sulfobutyl ether β-cyclodextrin (SBE-β-CD)**
-
-Molecular docking and molecular dynamics (MD) simulations are being used to investigate the interactions, binding orientations, and structural behavior of curcumin within the two host molecules.
-
-| # | System | Short name |
-|---|--------|------------|
+| # | Host–guest system | Short name |
+|---|---|---|
 | 1 | Curcumin + β-CD | `cur_bcd` |
 | 2 | Curcumin + SBE-β-CD | `cur_sbe_bcd` |
 | 3 | Bisdemethoxycurcumin + β-CD | `bdmc_bcd` |
 | 4 | Bisdemethoxycurcumin + SBE-β-CD | `bdmc_sbe_bcd` |
 
-The comparison focuses on:
+The project uses molecular docking, molecular dynamics (MD) simulations and MM-PBSA calculations to investigate binding orientations, structural stability, host–guest interactions and comparative binding energetics.
 
-- Preferred binding orientations of each curcuminoid inside each host cavity
-- Non-covalent interactions (hydrogen bonds, van der Waals contacts)
-- Structural stability of each inclusion complex over 100 ns
-- Effect of the sulfobutyl ether modification on binding and stability
-- Comparative behavior of curcumin vs. bisdemethoxycurcumin
-  
+> **Latest research milestone:** The revised diketo CUR–β-CD workflow has successfully completed three separate 100 ns MD simulations and a multiple-trajectory MM-PBSA calculation. Structural and sampling-convergence assessments remain pending.
+
+## Contents
+
+- [Research Objectives](#research-objectives)
+- [Research Progress](#research-progress)
+- [Methodological Revision](#methodological-revision)
+- [Computational Workflow](#computational-workflow)
+- [Molecular Structure Preparation and Docking](#molecular-structure-preparation-and-docking)
+- [Molecular Dynamics Simulations](#molecular-dynamics-simulations)
+- [Multiple-Trajectory MM-PBSA](#multiple-trajectory-mm-pbsa)
+- [Results](#results)
+- [Troubleshooting](#troubleshooting)
+- [Repository Structure](#repository-structure)
+- [Software and Reproducibility](#software-and-reproducibility)
+- [Future Directions](#future-directions)
+
 ---
 
-## Research Objective
+## Research Objectives
 
-1. Identify the preferred orientation of CUR and BDMC within the β-CD and
-   SBE-β-CD cavities.
-2. Characterize host–guest interactions stabilizing each inclusion complex.
-3. Assess the structural stability of each complex during 100 ns MD.
-4. Compare CUR vs. BDMC behavior in each host.
-5. Compare β-CD vs. SBE-β-CD behavior for each guest.
-6. Evaluate the influence of the sulfobutyl ether modification on complexation.
+1. Identify preferred binding orientations of CUR and BDMC within cyclodextrin cavities.
+2. Characterize non-covalent host–guest interactions.
+3. Assess structural stability during 100 ns MD simulations.
+4. Estimate binding energetics using MM-PBSA.
+5. Compare CUR and BDMC inclusion complexation behavior.
+6. Investigate the influence of sulfobutyl ether modification on complexation.
+
+## Research Progress
+
+### Original workflow
+
+| System | Docking | MD (100 ns) | Trajectory analysis | MM-PBSA |
+|---|---|---|---|---|
+| CUR + β-CD | ✅ | ✅ | Previously performed | ⚠️ Conversion failed |
+| CUR + SBE-β-CD | ✅ | 🔄 Previously in progress | ⏳ | ⏳ |
+| BDMC + β-CD | ✅ | ⏳ | ⏳ | ⏳ |
+| BDMC + SBE-β-CD | ✅ | ⏳ | ⏳ | ⏳ |
+
+The original workflow and results are retained. Statuses for the other three systems reflect the previous project documentation, not newly verified calculations.
+
+### Revised workflow — diketo CUR–β-CD
+
+| Stage | Status |
+|---|---|
+| Experimental β-CD structure extraction | ✅ Completed |
+| Guest preparation and molecular docking | ✅ Completed |
+| CHARMM-GUI system preparation | ✅ Completed |
+| Energy minimization and equilibration | ✅ Completed |
+| Complex MD | ✅ 100 ns |
+| Free β-CD MD | ✅ 100 ns |
+| Free CUR MD | ✅ 100 ns |
+| PBC correction and topology compatibility checks | ✅ Completed |
+| Multiple-trajectory MM-PBSA | ✅ Completed |
+| Structural stability and convergence analysis | ⏳ Pending |
+| Extension to remaining systems | ⏳ Planned |
 
 ---
 
-## Computational Systems
+## Methodological Revision
 
-| Host | Guest | Docking | MD (100 ns) | Analysis |
-|------|-------|---------|-------------|----------|
-| β-CD | Curcumin | ✅ Completed | ✅ Completed | ✅ Completed |
-| SBE-β-CD | Curcumin | ✅ Completed | 🔄 In progress | ⏳ Pending |
-| β-CD | BDMC | ✅ Completed | ⏳ Pending | ⏳ Pending |
-| SBE-β-CD | BDMC | ✅ Completed | ⏳ Pending | ⏳ Pending |
+The original workflow employed SMILES-derived molecular structures. Although the CUR–β-CD MD workflow was completed, the subsequent MM-PBSA calculation encountered an error during GROMACS-to-AMBER topology conversion in ParmEd:
+
+```text
+ParameterError: Not all bond parameters found
+```
+
+This prevented completion of the original MM-PBSA calculation and motivated a reassessment of structure preparation and topology compatibility. The error alone does not establish that the SMILES-derived structure caused the failure.
+
+The CUR–β-CD investigation was restarted using an experimental β-CD structure extracted from [PDB 3CGT](https://www.rcsb.org/structure/3CGT).
+
+| Aspect | Original workflow | Revised workflow |
+|---|---|---|
+| β-CD structure | SMILES-derived | Experimental structure from 3CGT |
+| Guest preparation | Original molecular modelling workflow | RDKit, MMFF94 and Meeko |
+| Docking | Original four-system investigation | Revised diketo CUR–β-CD docking and sensitivity checks |
+| System preparation | CHARMM-GUI | CHARMM-GUI with CHARMM carbohydrate and CGenFF parameters |
+| MM-PBSA | Topology conversion failed | Multiple-trajectory calculation completed |
+| Topology checks | Original troubleshooting | Atom mapping and parameter consistency checks |
+
+The original research is preserved as a record of methodological development. The revised workflow is documented separately and has not yet been extended to the remaining three systems.
 
 ---
 
 ## Computational Workflow
 
-The computational workflow consists of the following stages:
-
+```text
+Experimental β-CD structure (PDB 3CGT) + diketo CUR
+                         ↓
+              Molecular structure preparation
+                         ↓
+              Molecular docking (AutoDock Vina)
+                         ↓
+              Docked pose selection
+                         ↓
+              CHARMM-GUI system preparation
+                         ↓
+              Energy minimization + equilibration
+                         ↓
+       ┌─────────────────┼─────────────────┐
+       ↓                 ↓                 ↓
+   CUR–β-CD          Free β-CD          Free CUR
+   100 ns MD         100 ns MD          100 ns MD
+       ↓                 ↓                 ↓
+       └─────────────────┼─────────────────┘
+                         ↓
+              Trajectory PBC correction
+                         ↓
+              Topology compatibility checks
+                         ↓
+              Multiple-trajectory MM-PBSA
+                         ↓
+              Structural + convergence analysis (pending)
+                         ↓
+              Four-system comparative analysis (planned)
 ```
-Structure preparation
-      ↓
-Molecular docking (AutoDock Vina)
-      ↓
-Selection and preparation of the docked complex (UCSF ChimeraX + DockPrep)
-      ↓
-GROMACS system preparation (CHARMM-GUI)
-      ↓
-Energy minimization + equilibration (GROMACS via MobaXterm)
-      ↓
-Production MD — 100 ns (GROMACS via Google Colab / GPU)
-      ↓
-Trajectory post-processing — PBC correction (GROMACS via MobaXterm)
-      ↓
-Visualization (VMD) + Trajectory analysis (Python / Colab)
-      ↓
-Binding free energy (gmx_MMPBSA)
-      ↓
-Comparative analysis across all four systems
 
+## Molecular Structure Preparation and Docking
+
+| Component | Revised preparation |
+|---|---|
+| β-CD | Extracted from experimental crystal structure 3CGT; prepared and inspected |
+| CUR | Diketo tautomer; RDKit conformational generation and MMFF94 optimization |
+| Docking ligand | Meeko preparation |
+| Docking engine | AutoDock Vina |
+
+β-CD consists of seven α-D-glucopyranose units linked through α-(1→4) glycosidic bonds.
+
+The revised docking workflow included grid and exhaustiveness sensitivity investigations, followed by pose inspection and selection for MD.
+
+```text
+Structure preparation → Docking inputs → Grid definition
+        → Sensitivity checks → Pose selection → MD preparation
 ```
-
-Molecular docking has been completed for all host–guest systems.
-
-Molecular dynamics simulation has been completed for the **β-CD–Curcumin** complex. The MD workflow is currently being extended to the **SBE-β-CD–Curcumin** complex.
-
----
-
-## Molecular Structure Preparation
-
-The molecular structures of the host and guest molecules were prepared and inspected using molecular modelling and visualization tools.
-
-### Host molecules
-
-* β-cyclodextrin (β-CD)
-* Sulfobutyl ether β-cyclodextrin (SBE-β-CD)
-
-### Guest molecule
-
-* Curcumin (CUR)
-* Bisdemethoxycurcumin (BDMC)
-
-Structure preparation and inspection involved **Avogadro2** and **UCSF ChimeraX version: 1.6.1**.
-
-Energy minimization and preparation of the molecules for docking were carried out using **AutoDock Tools 1.5.7** and **PyRx**, as applicable to the individual molecular systems.
-
-The detailed preparation steps are documented in the corresponding notebooks and workflow files.
-
----
-
-## Molecular Docking
-
-Molecular docking was performed for both host–guest systems using **AutoDock Vina v1.2.3**.
-
-### β-CD–Curcumin
-
-Docking was used to investigate possible orientations of curcumin within the β-CD cavity and to identify suitable binding poses for subsequent molecular dynamics simulation.
-
-AutoDock Vina was installed and used in **Google Colab** for the docking calculations.
-
-### SBE-β-CD–Curcumin
-
-Docking was performed to investigate the interaction of curcumin with the modified cyclodextrin host and to identify suitable poses for further computational analysis.
-
-AutoDock Vina was used in **Google Colab** for the docking calculations.
-
-The docking input structures, configuration files, output files, and selected docking results are organized within the repository.
-
----
-
-## Selection and Preparation of the Docked Complex
-
-Following molecular docking, a suitable docked pose was selected for further molecular dynamics simulations.
-
-The selected complex was inspected and prepared using **UCSF ChimeraX with DockPrep**.
-
-During preparation of the β-CD–Curcumin system, topology-related issues were encountered. These were addressed by checking and adjusting residue names to ensure compatibility with the molecular dynamics setup.
-
-Important troubleshooting steps are documented separately in the repository.
-
----
-
-## Preparation of GROMACS Input Files
-
-### β-CD–Curcumin
-
-The GROMACS input files required for the molecular dynamics workflow were generated using **CHARMM-GUI**.
-
-The resulting system files were subsequently used for system preparation, equilibration, and molecular dynamics simulations.
-
----
-
-## Energy Minimization and Equilibration
-
-### β-CD–Curcumin
-
-Energy minimization and equilibration of the prepared system were carried out using **GROMACS** through a terminal environment accessed using **MobaXterm**.
-
-These stages were performed to prepare the system for the production molecular dynamics simulation.
-
----
 
 ## Molecular Dynamics Simulations
 
-Molecular dynamics simulations are being performed using **GROMACS** to investigate the behavior of the docked inclusion complexes over time.
+### Force field and system preparation
 
-### β-CD–Curcumin
+| Component | Method |
+|---|---|
+| β-CD | CHARMM carbohydrate force field |
+| CUR | CGenFF |
+| Water | CHARMM-compatible TIP3P |
+| System builder | CHARMM-GUI |
+| MD engine | GROMACS 2023.3 |
 
-The molecular dynamics simulation has been completed for the β-CD–Curcumin complex.
+```text
+Solvated system → Energy minimization → NVT → NPT
+                → 100 ns production MD → PBC correction
+```
 
-The resulting trajectory is being processed and analyzed to investigate the structural behavior and stability of the inclusion complex.
+| System | Production duration | Status |
+|---|---:|---|
+| CUR–β-CD complex | 100 ns | ✅ |
+| Free β-CD | 100 ns | ✅ |
+| Free CUR | 100 ns | ✅ |
+| **Combined sampling** | **300 ns** | **Completed** |
 
-### SBE-β-CD–Curcumin
-
-The SBE-β-CD–Curcumin docking calculation has been completed. Molecular dynamics simulation is the next stage of the computational workflow and is currently in progress.
-
----
-
-## Trajectory Processing and Periodic Boundary Conditions
-
-### β-CD–Curcumin
-
-Trajectory processing, including treatment of periodic boundary conditions, was carried out using **GROMACS/MobaXterm** as part of the trajectory preparation workflow.
-
-The processed trajectory was subsequently visualized using **VMD** for inspection of the molecular dynamics simulation.
-
-Relevant trajectory-processing scripts and files will be included in the repository where appropriate.
-
----
-
-## Trajectory Analysis
-
-### β-CD–Curcumin
-
-The molecular dynamics trajectory is being analyzed to characterize the structural behavior of the host–guest complex.
-
-Depending on the finalized analysis, relevant parameters may include:
-
-* Root-mean-square deviation (RMSD)
-* Root-mean-square fluctuation (RMSF)
-* Radius of gyration
-* Host–guest distance
-* Hydrogen-bond interactions
-* Host–guest contacts
-* Other relevant structural or interaction parameters
-
-The final analysis methods, parameters, and scripts will be documented in the corresponding notebooks and analysis files.
+The three trajectories represent distinct physical systems, not three replicate simulations of the complex.
 
 ---
+
+## Multiple-Trajectory MM-PBSA
+
+The multiple-trajectory approach uses separately simulated configurations of the complex, free host and free guest.
+
+```text
+Complex trajectory ──→ Mean complex energy ──┐
+Free β-CD trajectory ─→ Mean host energy ─────┼→ MM-PBSA estimate
+Free CUR trajectory ──→ Mean guest energy ───┘
+```
+
+The estimate is calculated as the mean complex energy minus the mean host and guest energies, using molecular mechanics and continuum-solvation terms.
+
+| Calculation parameter | Value |
+|---|---|
+| Software | gmx_MMPBSA 1.6.5 |
+| Method | Multiple-trajectory MM-PBSA |
+| Analysis window | 50–100 ns |
+| Sampling interval | 500 ps |
+| Snapshots per system | 101 |
+| Total evaluated snapshots | 303 |
+| Temperature | 298 K |
+| PB ionic strength | 0.150 M |
+| Atomic radii | mbondi2 |
+| Entropy | Not included |
+| Reported errors / warnings | 0 / 0 |
 
 ## Results
 
-### Molecular Docking
+### Molecular docking — revised diketo CUR–β-CD
 
-Docking calculations have been completed for both:
+| System | Selected Vina score (kcal/mol) |
+|---|---:|
+| Diketo CUR–β-CD | −5.574 |
 
-* β-CD–Curcumin
-* SBE-β-CD–Curcumin
+The docking score was used for pose selection; it is not an experimental binding free energy.
 
-Final docking scores, selected poses, interaction analyses, and visualization figures will be added here once the results have been finalized.
+### MM-PBSA — revised diketo CUR–β-CD
 
-### Molecular Dynamics
+| Energy contribution | Mean (kcal/mol) |
+|---|---:|
+| Van der Waals | −12.67 |
+| Electrostatic | −5.67 |
+| Polar solvation | +12.88 |
+| Nonpolar solvation | −1.66 |
+| Total gas-phase energy | −16.11 |
+| Total solvation energy | +11.22 |
+| **Total MM-PBSA energy** | **−4.89** |
 
-The β-CD–Curcumin 100ns MD simulation has been completed.
+**MM-PBSA estimate: −4.89 ± 3.33 kcal/mol** (mean ± software-reported propagated SEM).
 
-Final trajectory-analysis results and figures will be added following completion of the analysis.
+Van der Waals and electrostatic terms contribute favorably, while polar solvation opposes association in the calculated energy balance. The gas-phase total also includes internal and 1–4 energy terms not individually listed above.
 
-The SBE-β-CD–Curcumin MD simulation and subsequent comparative analysis are currently in progress.
-
----
-
-## Repository Structure
-
-```text
-.
-curcuminoid-cyclodextrin-md-simulation/
-│
-├── README.md
-│
-├── structures/                              # Input structures
-│   ├── hosts/
-│   │   ├── beta_cd/
-│   │   └── sbe_beta_cd/
-│   └── guests/
-│       ├── curcumin/
-│       └── bdmc/
-│
-├── notebooks/                               # Interactive workflows
-│   ├── docking/                             # 4 docking notebooks
-│   ├── md_analysis/                         # CUR + β-CD analysis notebook
-│   └── md_simulations_100ns/                # MD workflow notebooks
-│       └── bcd_cur/
-│
-├── scripts/                                 # Reusable scripts
-│   └── docking/
-│       └── clean_receptor.py
-│
-├── results/                                 # Outputs (per stage)
-│   ├── docking/                             # AutoDock Vina outputs + logs
-│   ├── best_poses/                          # Best pose per system (4 × .pdb)
-│   ├── md_simulations_100ns/                # Production MD outputs
-│   │   └── cur_bcd/
-│   │       ├── bcd_only_MD_result/
-│   │       ├── cur_bcd_MD_result/
-│   │       └── cur_only_MD_result/
-│   ├── md_analysis/                         # Trajectory analysis outputs
-│   │   └── bcd_cur/                         # plots + summaries
-│   └── visualization/                       # VMD render
-│       └── cur_bcd_complex.png
-│
-└── docs/
-    └── troubleshooting.md
-```
-
----
-
-## Software and Computational Tools
-
-The project uses a combination of molecular modelling, docking, molecular dynamics, visualization, and data-analysis tools:
-
-* **Avogadro** — molecular structure preparation and visualization
-* **UCSF ChimeraX** — molecular structure inspection and DockPrep
-* **AutoDock Tools** — molecular preparation for docking
-* **PyRx** — molecular preparation and docking workflow
-* **AutoDock Vina v1.2.3** — molecular docking
-* **CHARMM-GUI** — preparation of GROMACS input files
-* **GROMACS 2023.3** — molecular dynamics simulations and trajectory processing
-* **VMD 2.0.0a6** — molecular dynamics trajectory visualization
-* **Python 3.10+** — data processing and analysis
-* **Google Colab** — computational notebooks and molecular dynamics workflow
-* **MobaXterm (WSL Ubuntu 24.04)** — terminal-based computational workflow
-
-Software versions and relevant computational parameters will be documented in the corresponding workflow files where applicable.
-
----
-
-## Reproducibility
-
-This repository is intended to document the computational workflow used in this study.
-
-Where applicable, the repository includes:
-
-* Molecular structures used as computational inputs
-* Docking configuration files
-* Docking output files
-* Molecular dynamics input files
-* Shell/terminal scripts
-* Python analysis scripts
-* Google Colab/Jupyter notebooks
-* Selected results and figures
-* Documentation of important computational steps
-* Troubleshooting information for significant computational issues
-
-Large raw simulation trajectories and unnecessary intermediate files may be excluded because of their size.
+> **Interpretation and limitations:** The calculation is completed, but the selected sampling window, structural stability, convergence and time-correlated uncertainty require further assessment. Entropy is excluded, so the estimate is not a complete thermodynamic binding free energy or proof of favorable binding.
 
 ---
 
 ## Troubleshooting
 
-Important computational issues encountered during development of the workflow will be documented in:
+| Issue | Investigation / outcome |
+|---|---|
+| Original missing bond parameters | Failure during ParmEd topology conversion; motivated workflow revision; exact root cause not established |
+| Revised CUR hydrogen atom-order mismatch | Identified inconsistent ordering between complex-associated and free CUR |
+| Topology compatibility | Compared atom types, charges, masses, connectivity, pairs, angles and dihedrals |
+| Trajectory compatibility | Reordered free CUR coordinates and prepared matching MM-PBSA topology; preserved original files |
+| Technical validation | Successful three-frame test followed by the 101-frame-per-system calculation |
 
 ```text
-docs/troubleshooting_cur_bcd.md
+Identify mismatch → Establish atom mapping → Check parameters
+        → Reorder analysis inputs → Technical test → Full calculation
 ```
 
-This documentation will focus on significant issues that are relevant to understanding or reproducing the computational workflow, including topology and residue-naming issues encountered during preparation of the β-CD–Curcumin system.
+The original topology conversion failure and the revised atom-ordering issue are distinct computational problems.
 
----
+## Repository Structure
 
-## Project Status
+The existing research files are retained. The following revised directory is proposed; its contents will be added as documentation and files are organized.
 
-**Ongoing**
+```text
+curcuminoid-cyclodextrin-md-simulation/
+│
+├── README.md
+├── structures/                  # Original molecular structures
+├── notebooks/                   # Original computational notebooks
+├── scripts/                     # Original reusable scripts
+├── results/                     # Original results and figures
+├── docs/                        # Original documentation
+│
+└── revised_workflow/             # Planned addition
+    ├── README.md
+    ├── 01_structure_preparation/
+    ├── 02_molecular_docking/
+    ├── 03_system_preparation/
+    ├── 04_md_simulations/
+    ├── 05_trajectory_analysis/
+    ├── 06_MM_PBSA/
+    └── docs/
+```
 
-### Completed
+## Software and Reproducibility
 
+| Tool | Application |
+|---|---|
+| Avogadro2, UCSF ChimeraX | Molecular modelling and inspection |
+| AutoDock Tools, PyRx | Original docking preparation |
+| RDKit, Meeko | Revised guest and docking preparation |
+| AutoDock Vina | Molecular docking |
+| CHARMM-GUI, CGenFF | System preparation and parameterization |
+| GROMACS 2023.3 | MD and trajectory processing |
+| ParmEd, AmberTools | Topology conversion and energy calculations |
+| gmx_MMPBSA 1.6.5 | MM-PBSA |
+| VMD, Python | Visualization and analysis |
+| Google Colab, WSL Ubuntu 24.04, MobaXterm | Computational environments |
 
-* ☑ Molecular docking — all four systems
-* ☑ Best-pose extraction and complex building — all four systems
-* ☑ GROMACS system preparation — CUR + β-CD
-* ☑ Energy minimization + equilibration — CUR + β-CD
-* ☑ 100 ns production MD — CUR + β-CD
-* ☑ PBC correction + trajectory analysis — CUR + β-CD
+Reproducibility documentation includes or will incorporate input structures, docking configurations, MD parameters, notebooks, scripts, atom mappings, MM-PBSA inputs and outputs, and troubleshooting records. Large trajectories may be excluded due to storage limitations.
 
+## Future Directions
 
-### In Progress
-
-* 🔄 MM-PBSA analysis - CUR + β-CD
-* 🔄 100 ns production MD — CUR + SBE-β-CD
-
-### Planned
-
-* □ GROMACS system preparation + MD — BDMC + β-CD
-* □ GROMACS system preparation + MD — BDMC + SBE-β-CD
-* □ Trajectory analysis — remaining three systems
-* □ Comparative analysis across all four systems
-* □ Final figures and summary tables
+- [ ] Revised trajectory analysis: RMSD, RMSF where applicable, radius of gyration, host–guest distances, contacts and hydrogen bonds.
+- [ ] Assess cavity association, guest orientation and MM-PBSA convergence.
+- [ ] Evaluate force field parameter quality and statistical uncertainty.
+- [ ] Consider entropy contributions where appropriate.
+- [ ] Extend the revised workflow to the remaining three systems.
+- [ ] Complete comparative structural and energetic analysis.
+- [ ] Prepare consolidated figures and summary tables.
 
 ---
 
 ## Author
 
-**P. Dhaneesha Ranmini Pathirana**
-
-B.Sc. (Honours) in Chemistry
+**P. Dhaneesha Ranmini Pathirana**  
+B.Sc. (Honours) in Chemistry  
 University of Peradeniya, Sri Lanka
 
----
+## Project Status
 
-## Project Note
+**Ongoing independent computational chemistry research.**
 
-This repository documents an ongoing computational study comparing the
-inclusion complexation of curcumin and bisdemethoxycurcumin with
-β-cyclodextrin and sulfobutyl ether β-cyclodextrin, using molecular docking
-and 100 ns molecular dynamics simulations. Documentation is updated as the
-workflow progresses. 
+This repository documents both the original computational investigation and the revised experimental structure-based workflow, including completed calculations, methodological challenges and ongoing scientific validation.
