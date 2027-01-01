@@ -49,7 +49,7 @@ The comparison focuses on:
 
 | Host | Guest | Docking | MD (100 ns) | Analysis |
 |------|-------|---------|-------------|----------|
-| β-CD | Curcumin | ✅ Completed | ✅ Completed | 🔄 In progress |
+| β-CD | Curcumin | ✅ Completed | ✅ Completed | ✅ Completed |
 | SBE-β-CD | Curcumin | ✅ Completed | 🔄 In progress | ⏳ Pending |
 | β-CD | BDMC | ✅ Completed | ⏳ Pending | ⏳ Pending |
 | SBE-β-CD | BDMC | ✅ Completed | ⏳ Pending | ⏳ Pending |
